@@ -1,0 +1,60 @@
+﻿@model Petto.Models.ContactMessage
+
+@{
+    ViewData["Title"] = "Изтриване на съобщение";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/AContactMessages.css" asp-append-version="true" />
+}
+
+<div class="contact-admin-page">
+    <div class="container">
+        <h1>Изтриване на съобщение</h1>
+        <p class="contact-admin-subtitle">
+            Провери съдържанието и потвърди, ако искаш окончателно да изтриеш това съобщение.
+        </p>
+
+        <div class="row">
+            <div class="col-lg-9">
+                <div class="contact-admin-delete-card">
+                    <div class="contact-admin-delete-warning">
+                        Сигурен ли си, че искаш да изтриеш това съобщение?
+                    </div>
+
+                    <div class="contact-admin-info-grid">
+                        <div class="contact-admin-info-item">
+                            <span class="contact-admin-info-label">Име</span>
+                            <p class="contact-admin-info-value">@Model.Name</p>
+                        </div>
+
+                        <div class="contact-admin-info-item">
+                            <span class="contact-admin-info-label">Имейл</span>
+                            <p class="contact-admin-info-value">@Model.Email</p>
+                        </div>
+
+                        <div class="contact-admin-info-item contact-admin-message-box">
+                            <span class="contact-admin-info-label">Съобщение</span>
+                            <p class="contact-admin-info-value">@Model.Message</p>
+                        </div>
+
+                        <div class="contact-admin-info-item">
+                            <span class="contact-admin-info-label">Изпратено на</span>
+                            <p class="contact-admin-info-value">@Model.SentAt.ToString("dd.MM.yyyy HH:mm")</p>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete" class="mt-4">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <input type="submit" value="Изтрий" class="btn btn-danger" />
+                            <a asp-action="Index" class="btn btn-secondary">Назад</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

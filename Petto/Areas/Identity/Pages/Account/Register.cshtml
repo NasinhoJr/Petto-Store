@@ -1,0 +1,188 @@
+﻿@page
+@model RegisterModel
+
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/Accounts.css" asp-append-version="true" />
+}
+
+<div class="auth-page">
+    <div class="container">
+        <div class="auth-hero text-center mb-5">
+            <span class="auth-badge">✨ Petto Account</span>
+            <h1 class="auth-title mt-3">Създай своя профил</h1>
+            <p class="auth-subtitle mx-auto mt-3">
+                Регистрирай се в Petto, за да пазаруваш по-бързо, да следиш поръчките си и да пазиш любимите си продукти на едно място.
+            </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch justify-content-center">
+            <div class="col-lg-6">
+                <div class="auth-card h-100">
+                    <div class="auth-card-top">
+                        <h2>Създаване на нов акаунт</h2>
+                        <p>Попълни информацията по-долу, за да се регистрираш.</p>
+                    </div>
+
+                    <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="auth-form">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Name" class="form-control" placeholder="Име и фамилия" />
+                            <label asp-for="Input.Name"></label>
+                            <span asp-validation-for="Input.Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Username" class="form-control" placeholder="Потребителско име" />
+                            <label asp-for="Input.Username"></label>
+                            <span asp-validation-for="Input.Username" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Email"
+                                   class="form-control"
+                                   autocomplete="username"
+                                   aria-required="true"
+                                   placeholder="name@example.com" />
+                            <label asp-for="Input.Email"></label>
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.PhoneNumber" class="form-control" placeholder="Телефон" />
+                            <label asp-for="Input.PhoneNumber"></label>
+                            <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.StreetAddress" class="form-control" placeholder="Адрес" />
+                            <label asp-for="Input.StreetAddress"></label>
+                            <span asp-validation-for="Input.StreetAddress" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.City" class="form-control" placeholder="Град" />
+                            <label asp-for="Input.City"></label>
+                            <span asp-validation-for="Input.City" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.State" class="form-control" placeholder="Област" />
+                            <label asp-for="Input.State"></label>
+                            <span asp-validation-for="Input.State" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.PostalCode" class="form-control" placeholder="Пощенски код" />
+                            <label asp-for="Input.PostalCode"></label>
+                            <span asp-validation-for="Input.PostalCode" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Password"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   aria-required="true"
+                                   placeholder="Парола" />
+                            <label asp-for="Input.Password"></label>
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.ConfirmPassword"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   aria-required="true"
+                                   placeholder="Потвърди парола" />
+                            <label asp-for="Input.ConfirmPassword"></label>
+                            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <button id="registerSubmit" type="submit" class="btn auth-main-btn w-100">
+                            Регистрация
+                        </button>
+
+                        <div class="auth-links mt-4">
+                            <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Вече имаш акаунт? Влез</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="auth-card auth-side-card h-100">
+                    <div class="auth-card-top">
+                        <h3>Регистрация с външна услуга</h3>
+                        <p>Създай акаунт по-бързо чрез предпочитан външен доставчик.</p>
+                    </div>
+
+                    @{
+                        if ((Model.ExternalLogins?.Count ?? 0) == 0)
+                        {
+                            <div class="auth-empty-state">
+                                <div class="auth-empty-icon">ℹ️</div>
+                                <p class="mb-0">Няма конфигурирани външни услуги за вход.</p>
+                            </div>
+                        }
+                        else
+                        {
+                            <form id="external-account"
+                                  asp-page="./ExternalLogin"
+                                  asp-route-returnUrl="@Model.ReturnUrl"
+                                  method="post"
+                                  class="auth-external-form">
+                                <div class="auth-provider-list">
+                                    @foreach (var provider in Model.ExternalLogins!)
+                                    {
+                                        <button type="submit"
+                                                class="btn auth-provider-btn"
+                                                name="provider"
+                                                value="@provider.Name"
+                                                title="Вход с @provider.DisplayName">
+                                            @provider.DisplayName
+                                        </button>
+                                    }
+                                </div>
+                            </form>
+                        }
+                    }
+
+                    <div class="auth-benefits">
+                        <div class="auth-benefit-item">
+                            <span class="auth-benefit-icon">🎁</span>
+                            <div>
+                                <strong>По-удобно пазаруване</strong>
+                                <p class="mb-0">Запази данните си за по-бързи бъдещи поръчки.</p>
+                            </div>
+                        </div>
+
+                        <div class="auth-benefit-item">
+                            <span class="auth-benefit-icon">💜</span>
+                            <div>
+                                <strong>Любими продукти</strong>
+                                <p class="mb-0">Събирай на едно място продуктите, които харесваш.</p>
+                            </div>
+                        </div>
+
+                        <div class="auth-benefit-item">
+                            <span class="auth-benefit-icon">📦</span>
+                            <div>
+                                <strong>Проследяване на поръчки</strong>
+                                <p class="mb-0">Получавай лесен достъп до историята и статуса на поръчките си.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

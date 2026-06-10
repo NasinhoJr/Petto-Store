@@ -1,0 +1,145 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Вход";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/Accounts.css" asp-append-version="true" />
+}
+
+<div class="auth-page">
+    <div class="container">
+        <div class="auth-hero text-center mb-5">
+            <span class="auth-badge">🔐 Petto Account</span>
+            <h1 class="auth-title mt-3">Добре дошъл обратно</h1>
+            <p class="auth-subtitle mx-auto mt-3">
+                Влез в своя профил, за да управляваш поръчките си, любимите продукти и количката си по-лесно.
+            </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch justify-content-center">
+            <div class="col-lg-5">
+                <div class="auth-card h-100">
+                    <div class="auth-card-top">
+                        <h2>Вход в профила</h2>
+                        <p>Попълни своите данни, за да продължиш.</p>
+                    </div>
+
+                    <form id="account" method="post" class="auth-form">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Email"
+                                   class="form-control"
+                                   autocomplete="username"
+                                   aria-required="true"
+                                   />
+                            <label asp-for="Input.Email"></label>
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Password"
+                                   class="form-control"
+                                   autocomplete="current-password"
+                                   aria-required="true"
+                                   placeholder="Парола" />
+                            <label asp-for="Input.Password"></label>
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-check auth-check mb-3">
+                            <input class="form-check-input" asp-for="Input.RememberMe" />
+                            <label class="form-check-label" asp-for="Input.RememberMe">
+                                @Html.DisplayNameFor(m => m.Input.RememberMe)
+                            </label>
+                        </div>
+
+                        <button id="login-submit" type="submit" class="btn auth-main-btn w-100">
+                            Вход
+                        </button>
+
+                        <div class="auth-links mt-4">
+                            <a id="forgot-password" asp-page="./ForgotPassword">Забравена парола?</a>
+                            <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Нямаш акаунт? Регистрирай се</a>
+                            <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">Изпрати отново имейл за потвърждение</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="auth-card auth-side-card h-100">
+                    <div class="auth-card-top">
+                        <h3>Вход с външна услуга</h3>
+                        <p>Използвай предпочитан метод за по-бърз достъп до своя профил.</p>
+                    </div>
+
+                    @{
+                        if ((Model.ExternalLogins?.Count ?? 0) == 0)
+                        {
+                            <div class="auth-empty-state">
+                                <div class="auth-empty-icon">ℹ️</div>
+                                <p class="mb-0">Няма конфигурирани външни услуги за вход.</p>
+                            </div>
+                        }
+                        else
+                        {
+                            <form id="external-account"
+                                  asp-page="./ExternalLogin"
+                                  asp-route-returnUrl="@Model.ReturnUrl"
+                                  method="post"
+                                  class="auth-external-form">
+                                <div class="auth-provider-list">
+                                    @foreach (var provider in Model.ExternalLogins!)
+                                    {
+                                        <button type="submit"
+                                                class="btn auth-provider-btn"
+                                                name="provider"
+                                                value="@provider.Name"
+                                                title="Вход с @provider.DisplayName">
+                                            @provider.DisplayName
+                                        </button>
+                                    }
+                                </div>
+                            </form>
+                        }
+                    }
+
+                    <div class="auth-benefits">
+                        <div class="auth-benefit-item">
+                            <span class="auth-benefit-icon">🐾</span>
+                            <div>
+                                <strong>Любими продукти</strong>
+                                <p class="mb-0">Запазвай продукти, които харесваш.</p>
+                            </div>
+                        </div>
+
+                        <div class="auth-benefit-item">
+                            <span class="auth-benefit-icon">🛒</span>
+                            <div>
+                                <strong>По-бърза поръчка</strong>
+                                <p class="mb-0">Достъп до количката и поръчките ти по всяко време.</p>
+                            </div>
+                        </div>
+
+                        <div class="auth-benefit-item">
+                            <span class="auth-benefit-icon">📦</span>
+                            <div>
+                                <strong>История на поръчки</strong>
+                                <p class="mb-0">Лесен преглед на предишните ти поръчки.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

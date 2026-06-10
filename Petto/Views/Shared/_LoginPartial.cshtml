@@ -1,0 +1,115 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Petto.Models
+@using Petto.Roles
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav align-items-lg-center">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        @if (User.IsInRole(SD.Admin))
+        {
+            <li class="nav-item dropdown me-2">
+                <a class="nav-link dropdown-toggle text-dark fw-semibold"
+                   href="#"
+                   role="button"
+                   data-bs-toggle="dropdown"
+                   aria-expanded="false">
+                    👑 Администратор
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 p-2">
+                    <li>
+                        <a class="dropdown-item rounded-3"
+                           asp-area="Admin"
+                           asp-controller="Products"
+                           asp-action="Index">
+                            📦 Продукти
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item rounded-3"
+                           asp-area="Admin"
+                           asp-controller="Categories"
+                           asp-action="Index">
+                            🏷️ Категории
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item rounded-3"
+                           asp-area="Admin"
+                           asp-controller="Orders"
+                           asp-action="Index">
+                            🧾 Поръчки
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item rounded-3"
+                           asp-area="Admin"
+                           asp-controller="ApplicationUser"
+                           asp-action="Index">
+                            👥 Потребители
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item rounded-3"
+                           asp-area="Admin"
+                           asp-controller="ContactMessages"
+                           asp-action="Index">
+                            💬 Съобщения
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        }
+
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="Customer" asp-controller="CartItems" asp-action="Index">
+                Количка
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="Customer" asp-controller="Orders" asp-action="Index">
+                Моите поръчки
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-dark"
+               asp-area="Identity"
+               asp-page="/Account/Manage/Index"
+               title="Профил">
+                Здравей, @User.Identity?.Name!
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <form class="d-inline"
+                  asp-area="Identity"
+                  asp-page="/Account/Logout"
+                  asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                  method="post">
+                <button type="submit" class="nav-link btn btn-link text-dark border-0 p-0">
+                    Изход
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">
+                Регистрация
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">
+                Вход
+            </a>
+        </li>
+    }
+</ul>

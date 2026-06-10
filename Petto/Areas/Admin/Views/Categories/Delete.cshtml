@@ -1,0 +1,50 @@
+﻿@model Petto.Models.Category
+
+@{
+    ViewData["Title"] = "Изтриване на категория";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/ACategories.css" asp-append-version="true" />
+}
+
+<div class="categories-page">
+    <div class="container">
+        <h1>Изтриване на категория</h1>
+        <p class="categories-subtitle">
+            Провери информацията и потвърди, ако наистина искаш да изтриеш категорията.
+        </p>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="categories-delete-card">
+                    <div class="categories-delete-warning">
+                        Сигурен ли си, че искаш да изтриеш тази категория?
+                    </div>
+
+                    <div class="categories-info-grid">
+                        <div class="categories-info-item">
+                            <span class="categories-info-label">Име</span>
+                            <p class="categories-info-value">@Model.Name</p>
+                        </div>
+
+                        <div class="categories-info-item">
+                            <span class="categories-info-label">Описание</span>
+                            <p class="categories-info-value">@Model.Description</p>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete" class="mt-4">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <input type="submit" value="Изтрий" class="btn btn-danger" />
+                            <a asp-action="Index" class="btn btn-secondary">Назад</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

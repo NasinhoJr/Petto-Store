@@ -1,0 +1,44 @@
+﻿@model Petto.Models.Category
+
+@{
+    ViewData["Title"] = "Детайли за категория";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/ACategories.css" asp-append-version="true" />
+}
+
+<div class="categories-page">
+    <div class="container">
+        <h1>Детайли за категория</h1>
+        <p class="categories-subtitle">
+            Прегледай подробната информация за тази категория.
+        </p>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="categories-details-card">
+                    <div class="categories-section-title">Категория</div>
+
+                    <div class="categories-info-grid">
+                        <div class="categories-info-item">
+                            <span class="categories-info-label">Име</span>
+                            <p class="categories-info-value">@Model.Name</p>
+                        </div>
+
+                        <div class="categories-info-item">
+                            <span class="categories-info-label">Описание</span>
+                            <p class="categories-info-value">@Model.Description</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Редакция</a>
+                        <a asp-action="Index" class="btn btn-secondary">Назад</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

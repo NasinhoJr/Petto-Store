@@ -1,0 +1,387 @@
+﻿/* =========================================================
+   PETTO ADMIN CATEGORIES
+   ========================================================= */
+
+:root {
+    --cat-primary: #7c3aed;
+    --cat-primary-dark: #5b21b6;
+    --cat-primary-light: #ede9fe;
+    --cat-pink: #ec4899;
+    --cat-blue: #3b82f6;
+    --cat-cyan: #06b6d4;
+    --cat-orange: #fb923c;
+    --cat-green: #22c55e;
+    --cat-red: #ef4444;
+    --cat-yellow: #f59e0b;
+    --cat-text: #111827;
+    --cat-muted: #6b7280;
+    --cat-border: #ece8ff;
+    --cat-white: #ffffff;
+    --cat-bg: radial-gradient(circle at top left, rgba(236, 72, 153, 0.10), transparent 28%), radial-gradient(circle at top right, rgba(59, 130, 246, 0.10), transparent 30%), radial-gradient(circle at bottom left, rgba(251, 146, 60, 0.10), transparent 28%), linear-gradient(180deg, #fffafd 0%, #f8fbff 48%, #f8f5ff 100%);
+    --cat-shadow-sm: 0 10px 25px rgba(124, 58, 237, 0.08);
+    --cat-shadow-md: 0 18px 40px rgba(124, 58, 237, 0.12);
+    --cat-shadow-lg: 0 28px 60px rgba(124, 58, 237, 0.16);
+    --cat-radius-sm: 14px;
+    --cat-radius-md: 22px;
+    --cat-radius-lg: 30px;
+    --cat-transition: all 0.28s ease;
+}
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.categories-page {
+    background: var(--cat-bg);
+    min-height: 100vh;
+    padding: 1rem 0 2rem;
+}
+
+    .categories-page h1,
+    .categories-page h3,
+    .categories-page h4,
+    .categories-page h5 {
+        color: var(--cat-text);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+    }
+
+    .categories-page h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 1.2rem;
+        line-height: 1.08;
+    }
+
+        .categories-page h1::after {
+            content: "";
+            display: block;
+            width: 120px;
+            height: 5px;
+            margin-top: 12px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--cat-primary), var(--cat-pink), var(--cat-orange));
+            box-shadow: 0 8px 18px rgba(124, 58, 237, 0.18);
+        }
+
+.categories-subtitle {
+    color: var(--cat-muted);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    max-width: 760px;
+}
+
+/* =========================================================
+   ALERTS
+   ========================================================= */
+
+.categories-page .alert {
+    border: none;
+    border-radius: 18px;
+    padding: 1rem 1.2rem;
+    font-weight: 700;
+    box-shadow: var(--cat-shadow-sm);
+}
+
+.categories-page .alert-success {
+    background: linear-gradient(135deg, #ecfdf3, #dcfce7);
+    color: #166534;
+}
+
+.categories-page .alert-danger {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #991b1b;
+}
+
+.categories-page .alert-info {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    color: #1d4ed8;
+}
+
+/* =========================================================
+   PANELS / CARDS
+   ========================================================= */
+
+.categories-card,
+.categories-form-card,
+.categories-details-card,
+.categories-delete-card {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: var(--cat-radius-lg);
+    padding: 1.6rem;
+    box-shadow: var(--cat-shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+    .categories-card::before,
+    .categories-form-card::before,
+    .categories-details-card::before,
+    .categories-delete-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 5px;
+        background: linear-gradient(90deg, var(--cat-primary), var(--cat-pink), var(--cat-orange), var(--cat-cyan));
+    }
+
+.categories-section-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--cat-text);
+    margin-bottom: 1rem;
+}
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.categories-page .form-label {
+    font-weight: 700;
+    color: var(--cat-text);
+    margin-bottom: 0.45rem;
+}
+
+.categories-page .form-control {
+    border: 1.5px solid var(--cat-border);
+    border-radius: 16px;
+    padding: 0.82rem 1rem;
+    font-size: 0.98rem;
+    color: var(--cat-text);
+    background: #fff;
+    box-shadow: none;
+    transition: var(--cat-transition);
+}
+
+.categories-page textarea.form-control {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.categories-page .form-control:hover {
+    border-color: #d9d1ff;
+}
+
+.categories-page .form-control:focus {
+    border-color: rgba(124, 58, 237, 0.55);
+    box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.12);
+    transform: translateY(-1px);
+}
+
+.categories-page .text-danger {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.categories-page .btn {
+    border: none;
+    border-radius: 16px;
+    padding: 0.85rem 1.15rem;
+    font-weight: 800;
+    transition: var(--cat-transition);
+    text-decoration: none;
+}
+
+    .categories-page .btn:hover {
+        transform: translateY(-2px);
+    }
+
+.categories-page .btn-primary {
+    background: linear-gradient(135deg, var(--cat-primary), var(--cat-pink));
+    color: #fff;
+    box-shadow: 0 16px 28px rgba(124, 58, 237, 0.18);
+}
+
+    .categories-page .btn-primary:hover {
+        color: #fff;
+        box-shadow: 0 20px 34px rgba(124, 58, 237, 0.25);
+    }
+
+.categories-page .btn-secondary {
+    background: linear-gradient(135deg, #94a3b8, #64748b);
+    color: #fff;
+    box-shadow: 0 14px 24px rgba(100, 116, 139, 0.16);
+}
+
+    .categories-page .btn-secondary:hover {
+        color: #fff;
+    }
+
+.categories-page .btn-warning {
+    background: linear-gradient(135deg, #fcd34d, #f59e0b);
+    color: #4b3200;
+    box-shadow: 0 14px 24px rgba(245, 158, 11, 0.18);
+}
+
+    .categories-page .btn-warning:hover {
+        color: #4b3200;
+    }
+
+.categories-page .btn-info {
+    background: linear-gradient(135deg, var(--cat-blue), #2563eb);
+    color: #fff;
+    box-shadow: 0 14px 24px rgba(59, 130, 246, 0.18);
+}
+
+    .categories-page .btn-info:hover {
+        color: #fff;
+    }
+
+.categories-page .btn-danger {
+    background: linear-gradient(135deg, #fb7185, #dc2626);
+    color: #fff;
+    box-shadow: 0 14px 24px rgba(239, 68, 68, 0.18);
+}
+
+    .categories-page .btn-danger:hover {
+        color: #fff;
+    }
+
+.categories-page .btn-sm {
+    padding: 0.55rem 0.85rem;
+    border-radius: 12px;
+}
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.categories-table {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border-radius: var(--cat-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--cat-shadow-md);
+    margin-top: 1rem;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+    .categories-table thead th {
+        background: linear-gradient(135deg, var(--cat-primary), #8b5cf6);
+        color: white;
+        border: none !important;
+        padding: 1rem 0.9rem;
+        font-weight: 800;
+        vertical-align: middle;
+    }
+
+    .categories-table tbody td {
+        padding: 0.95rem 0.9rem;
+        vertical-align: middle;
+        border-color: #f1edff;
+    }
+
+    .categories-table tbody tr {
+        transition: var(--cat-transition);
+    }
+
+        .categories-table tbody tr:hover {
+            background: #f8f4ff !important;
+        }
+
+    .categories-table.table-striped > tbody > tr:nth-of-type(odd) {
+        background-color: #fcfbff;
+    }
+
+.categories-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+/* =========================================================
+   DETAILS / DELETE
+   ========================================================= */
+
+.categories-info-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.categories-info-item {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--cat-border);
+    border-left: 4px solid var(--cat-primary);
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    box-shadow: var(--cat-shadow-sm);
+}
+
+.categories-info-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--cat-muted);
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+}
+
+.categories-info-value {
+    color: var(--cat-text);
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.categories-delete-warning {
+    background: linear-gradient(135deg, #fff7db, #fff1c2);
+    color: #7c5600;
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    font-weight: 800;
+    box-shadow: var(--cat-shadow-sm);
+    margin-bottom: 1rem;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+    .categories-card,
+    .categories-form-card,
+    .categories-details-card,
+    .categories-delete-card,
+    .categories-table {
+        border-radius: 24px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .categories-page {
+        padding: 0.5rem 0 1.5rem;
+    }
+
+        .categories-page h1 {
+            font-size: 2rem;
+        }
+
+    .categories-card,
+    .categories-form-card,
+    .categories-details-card,
+    .categories-delete-card {
+        padding: 1rem;
+    }
+
+    .categories-page .btn {
+        width: 100%;
+        margin-bottom: 0.7rem;
+    }
+
+    .categories-actions {
+        flex-direction: column;
+    }
+
+    .categories-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

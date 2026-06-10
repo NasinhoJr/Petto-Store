@@ -1,0 +1,144 @@
+﻿@{
+    ViewData["Title"] = "Начало";
+}
+
+<div class="petto-home">
+    <section class="hero-section">
+        <div class="container py-5">
+            <div class="row align-items-center g-5 min-vh-100">
+                <div class="col-lg-6">
+                    <span class="petto-badge">Добре дошли в Petto</span>
+
+                    <h1 class="hero-title mt-3">
+                        Магазин за аксесоари за домашни любимци
+                    </h1>
+
+                    <p class="hero-text mt-4">
+                        Открий стилни, удобни и качествени аксесоари за кучета и котки —
+                        каишки, играчки, купички, легла и още много изненади за твоите любимци.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a asp-area="Customer" asp-controller="Products" asp-action="Index" class="btn petto-btn-main btn-lg px-4 py-3">
+                            Разгледай продуктите
+                        </a>
+
+                        <a asp-area="Identity" asp-page="/Account/Register" class="btn petto-btn-outline btn-lg px-4 py-3">
+                            Регистрация
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 text-center">
+                    <div class="hero-image-wrap">
+                        <img src="https://zooland.bg/assets/news/large/p_641ad77a9ecbb_45d9a74ac2889.jpg"
+                             alt="Аксесоари за домашни любимци"
+                             class="img-fluid hero-image" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Защо да избереш Petto?</h2>
+                <p class="section-subtitle">
+                    Всичко необходимо за щастлив и добре обгрижен домашен любимец.
+                </p>
+            </div>
+
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="petto-card petto-card-pink h-100">
+                        <div class="petto-icon">🐾</div>
+                        <h3>Качествени продукти</h3>
+                        <p>
+                            Подбрани аксесоари за удобство, игра и комфорт на домашните любимци.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="petto-card petto-card-blue h-100">
+                        <div class="petto-icon">🛒</div>
+                        <h3>Лесно пазаруване</h3>
+                        <p>
+                            Бързо добавяне в количка, лесна поръчка и удобно проследяване на покупките.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="petto-card petto-card-yellow h-100">
+                        <div class="petto-icon">❤️</div>
+                        <h3>Грижа и любов</h3>
+                        <p>
+                            Защото домашните любимци са част от семейството и заслужават най-доброто.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Популярни категории</h2>
+                <p class="section-subtitle">
+                    Разгледай най-търсените аксесоари в магазина.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="category-box">
+                        <div class="category-emoji">🎾</div>
+                        <h4>Играчки</h4>
+                        <p>Забавни и интерактивни играчки за кучета и котки.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="category-box">
+                        <div class="category-emoji">🦴</div>
+                        <h4>Каишки</h4>
+                        <p>Стилни и удобни каишки, нашийници и нагръдници.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="category-box">
+                        <div class="category-emoji">🛏️</div>
+                        <h4>Легла</h4>
+                        <p>Меки и уютни легла за пълноценна почивка.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="category-box">
+                        <div class="category-emoji">🥣</div>
+                        <h4>Купички</h4>
+                        <p>Практични аксесоари за хранене и вода.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="promo-section py-5">
+        <div class="container py-5 text-center">
+            <h2 class="promo-title">Погрижи се за своя любимец с Petto</h2>
+            <p class="promo-text">
+                Разгледай нашите продукти и открий най-подходящите аксесоари за твоето куче или котка.
+            </p>
+
+            <a asp-area="Customer" asp-controller="Products" asp-action="Index"
+               class="btn petto-btn-green btn-lg px-5 py-3 mt-3">
+                Към магазина
+            </a>
+        </div>
+    </section>
+</div>

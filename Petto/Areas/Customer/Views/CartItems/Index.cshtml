@@ -1,0 +1,172 @@
+﻿@model IEnumerable<Petto.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Моята количка";
+    decimal total = 0;
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/CCartItem.css" asp-append-version="true" />
+}
+
+<div class="cart-page py-5">
+    <div class="container">
+        <div class="cart-hero">
+            <h1 class="cart-title">Моята количка</h1>
+            <p class="cart-subtitle">Прегледай избраните продукти и завърши поръчката си бързо и лесно.</p>
+        </div>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-warning cart-alert">
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="cart-empty-box">
+                <div class="cart-empty-icon">🛒</div>
+                <h4 class="mb-3">Количката е празна</h4>
+                <p class="text-muted mb-4">Все още нямаш добавени продукти. Разгледай каталога и избери нещо за своя любимец.</p>
+                <a asp-area="Customer" asp-controller="Products" asp-action="Index" class="btn btn-primary cart-btn-primary">
+                    Разгледай продуктите
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="cart-layout">
+                <div class="cart-main">
+                    <div class="cart-card">
+                        <table class="table cart-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Снимка</th>
+                                    <th>Продукт</th>
+                                    <th>Цена</th>
+                                    <th>Количество</th>
+                                    <th>Наличност</th>
+                                    <th>Общо</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    var rowTotal = (item.Product?.Price ?? 0) * item.Quantity;
+                                    total += rowTotal;
+
+                                    <tr>
+                                        <td>
+                                            @if (!string.IsNullOrWhiteSpace(item.Product?.Picture))
+                                            {
+                                                <img src="@item.Product.Picture"
+                                                     alt="@item.Product?.Name"
+                                                     class="cart-image" />
+                                            }
+                                            else
+                                            {
+                                                <div class="cart-no-image">Няма снимка</div>
+                                            }
+                                        </td>
+
+                                        <td>
+                                            <div class="cart-product-name">@item.Product?.Name</div>
+                                            <div class="cart-product-meta">Избрано за твоята количка</div>
+                                        </td>
+
+                                        <td class="cart-price">@((item.Product?.Price ?? 0).ToString("0.00")) лв.</td>
+
+                                        <td>
+                                            <div class="cart-qty-wrap">
+                                                <form asp-action="Decrease" method="post">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@item.Id" />
+                                                    <button class="cart-qty-btn" type="submit">−</button>
+                                                </form>
+
+                                                <span class="cart-qty-value">@item.Quantity</span>
+
+                                                @if ((item.Product?.StockQuantity ?? 0) > item.Quantity)
+                                                {
+                                                    <form asp-action="Increase" method="post">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@item.Id" />
+                                                        <button class="cart-qty-btn" type="submit">+</button>
+                                                    </form>
+                                                }
+                                                else
+                                                {
+                                                    <button class="cart-qty-btn" type="button" disabled>+</button>
+                                                }
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            @if ((item.Product?.StockQuantity ?? 0) > 0)
+                                            {
+                                                <span class="cart-stock-badge in-stock">
+                                                    @(item.Product?.StockQuantity ?? 0) в наличност
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="cart-stock-badge out-stock">Изчерпан</span>
+                                            }
+                                        </td>
+
+                                        <td class="cart-row-total">@rowTotal.ToString("0.00") лв.</td>
+
+                                        <td>
+                                            <form asp-action="Delete" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <button type="submit" class="btn btn-sm btn-danger cart-remove-btn">Премахни</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="cart-side">
+                    <div class="cart-summary-box">
+                        <div class="cart-summary-top">
+                            <span class="cart-summary-chip">Обобщение</span>
+                            <h4 class="cart-summary-heading">Твоята поръчка</h4>
+                        </div>
+
+                        <div class="cart-summary-row">
+                            <span>Междинна сума</span>
+                            <strong>@total.ToString("0.00") лв.</strong>
+                        </div>
+
+                        <div class="cart-summary-row">
+                            <span>Доставка</span>
+                            <strong>По избор</strong>
+                        </div>
+
+                        <div class="cart-summary-divider"></div>
+
+                        <div class="cart-summary-row total">
+                            <span>Крайна сума</span>
+                            <strong>@total.ToString("0.00") лв.</strong>
+                        </div>
+
+                        <a asp-area="Customer" asp-controller="Orders" asp-action="Checkout" class="btn btn-success cart-btn-primary w-100">
+                            Продължи към поръчка
+                        </a>
+
+                        <a asp-area="Customer" asp-controller="Products" asp-action="Index" class="btn btn-outline-primary cart-btn-secondary w-100">
+                            Продължи пазаруването
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

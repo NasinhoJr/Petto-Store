@@ -1,0 +1,332 @@
+﻿/* =========================================================
+   PETTO ADMIN CONTACT MESSAGES
+   ========================================================= */
+
+:root {
+    --msg-primary: #7c3aed;
+    --msg-primary-dark: #5b21b6;
+    --msg-primary-light: #ede9fe;
+    --msg-pink: #ec4899;
+    --msg-blue: #3b82f6;
+    --msg-cyan: #06b6d4;
+    --msg-orange: #fb923c;
+    --msg-green: #22c55e;
+    --msg-red: #ef4444;
+    --msg-yellow: #f59e0b;
+    --msg-text: #111827;
+    --msg-muted: #6b7280;
+    --msg-border: #ece8ff;
+    --msg-white: #ffffff;
+    --msg-bg: radial-gradient(circle at top left, rgba(236, 72, 153, 0.10), transparent 28%), radial-gradient(circle at top right, rgba(59, 130, 246, 0.10), transparent 30%), radial-gradient(circle at bottom left, rgba(251, 146, 60, 0.10), transparent 28%), linear-gradient(180deg, #fffafd 0%, #f8fbff 48%, #f8f5ff 100%);
+    --msg-shadow-sm: 0 10px 25px rgba(124, 58, 237, 0.08);
+    --msg-shadow-md: 0 18px 40px rgba(124, 58, 237, 0.12);
+    --msg-shadow-lg: 0 28px 60px rgba(124, 58, 237, 0.16);
+    --msg-radius-sm: 14px;
+    --msg-radius-md: 22px;
+    --msg-radius-lg: 30px;
+    --msg-transition: all 0.28s ease;
+}
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.contact-admin-page {
+    background: var(--msg-bg);
+    min-height: 100vh;
+    padding: 1rem 0 2rem;
+}
+
+    .contact-admin-page h1,
+    .contact-admin-page h3,
+    .contact-admin-page h4,
+    .contact-admin-page h5 {
+        color: var(--msg-text);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+    }
+
+    .contact-admin-page h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 1.2rem;
+        line-height: 1.08;
+    }
+
+        .contact-admin-page h1::after {
+            content: "";
+            display: block;
+            width: 120px;
+            height: 5px;
+            margin-top: 12px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--msg-primary), var(--msg-pink), var(--msg-orange));
+            box-shadow: 0 8px 18px rgba(124, 58, 237, 0.18);
+        }
+
+.contact-admin-subtitle {
+    color: var(--msg-muted);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    max-width: 760px;
+}
+
+/* =========================================================
+   ALERTS
+   ========================================================= */
+
+.contact-admin-page .alert {
+    border: none;
+    border-radius: 18px;
+    padding: 1rem 1.2rem;
+    font-weight: 700;
+    box-shadow: var(--msg-shadow-sm);
+}
+
+.contact-admin-page .alert-success {
+    background: linear-gradient(135deg, #ecfdf3, #dcfce7);
+    color: #166534;
+}
+
+.contact-admin-page .alert-danger {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #991b1b;
+}
+
+.contact-admin-page .alert-warning {
+    background: linear-gradient(135deg, #fff7db, #fff1c2);
+    color: #7c5600;
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.contact-admin-card,
+.contact-admin-details-card,
+.contact-admin-delete-card {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: var(--msg-radius-lg);
+    padding: 1.6rem;
+    box-shadow: var(--msg-shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+    .contact-admin-card::before,
+    .contact-admin-details-card::before,
+    .contact-admin-delete-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 5px;
+        background: linear-gradient(90deg, var(--msg-primary), var(--msg-pink), var(--msg-orange), var(--msg-cyan));
+    }
+
+.contact-admin-section-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--msg-text);
+    margin-bottom: 1rem;
+}
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.contact-admin-table {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border-radius: var(--msg-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--msg-shadow-md);
+    margin-top: 1rem;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+    .contact-admin-table thead th {
+        background: linear-gradient(135deg, var(--msg-primary), #8b5cf6);
+        color: white;
+        border: none !important;
+        padding: 1rem 0.9rem;
+        font-weight: 800;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .contact-admin-table tbody td {
+        padding: 0.95rem 0.9rem;
+        vertical-align: middle;
+        border-color: #f1edff;
+    }
+
+    .contact-admin-table tbody tr {
+        transition: var(--msg-transition);
+    }
+
+        .contact-admin-table tbody tr:hover {
+            background: #f8f4ff !important;
+        }
+
+    .contact-admin-table.table-striped > tbody > tr:nth-of-type(odd) {
+        background-color: #fcfbff;
+    }
+
+.contact-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+/* =========================================================
+   INFO GRID
+   ========================================================= */
+
+.contact-admin-info-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.contact-admin-info-item {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--msg-border);
+    border-left: 4px solid var(--msg-primary);
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    box-shadow: var(--msg-shadow-sm);
+}
+
+.contact-admin-info-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--msg-muted);
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+}
+
+.contact-admin-info-value {
+    color: var(--msg-text);
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.75;
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+.contact-admin-message-box {
+    min-height: 120px;
+}
+
+/* =========================================================
+   DELETE WARNING
+   ========================================================= */
+
+.contact-admin-delete-warning {
+    background: linear-gradient(135deg, #fff7db, #fff1c2);
+    color: #7c5600;
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    font-weight: 800;
+    box-shadow: var(--msg-shadow-sm);
+    margin-bottom: 1rem;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.contact-admin-page .btn {
+    border: none;
+    border-radius: 16px;
+    padding: 0.85rem 1.15rem;
+    font-weight: 800;
+    transition: var(--msg-transition);
+    text-decoration: none;
+}
+
+    .contact-admin-page .btn:hover {
+        transform: translateY(-2px);
+    }
+
+.contact-admin-page .btn-secondary {
+    background: linear-gradient(135deg, #94a3b8, #64748b);
+    color: #fff;
+    box-shadow: 0 14px 24px rgba(100, 116, 139, 0.16);
+}
+
+    .contact-admin-page .btn-secondary:hover {
+        color: #fff;
+    }
+
+.contact-admin-page .btn-info {
+    background: linear-gradient(135deg, var(--msg-blue), #2563eb);
+    color: #fff;
+    box-shadow: 0 14px 24px rgba(59, 130, 246, 0.18);
+}
+
+    .contact-admin-page .btn-info:hover {
+        color: #fff;
+    }
+
+.contact-admin-page .btn-danger {
+    background: linear-gradient(135deg, #fb7185, #dc2626);
+    color: #fff;
+    box-shadow: 0 14px 24px rgba(239, 68, 68, 0.18);
+}
+
+    .contact-admin-page .btn-danger:hover {
+        color: #fff;
+    }
+
+.contact-admin-page .btn-sm {
+    padding: 0.55rem 0.85rem;
+    border-radius: 12px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+    .contact-admin-card,
+    .contact-admin-details-card,
+    .contact-admin-delete-card,
+    .contact-admin-table {
+        border-radius: 24px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .contact-admin-page {
+        padding: 0.5rem 0 1.5rem;
+    }
+
+        .contact-admin-page h1 {
+            font-size: 2rem;
+        }
+
+    .contact-admin-card,
+    .contact-admin-details-card,
+    .contact-admin-delete-card {
+        padding: 1rem;
+    }
+
+    .contact-admin-page .btn {
+        width: 100%;
+        margin-bottom: 0.7rem;
+    }
+
+    .contact-admin-actions {
+        flex-direction: column;
+    }
+
+    .contact-admin-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

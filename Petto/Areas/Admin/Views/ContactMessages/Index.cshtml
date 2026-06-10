@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Petto.Models.ContactMessage>
+
+@{
+    ViewData["Title"] = "Съобщения";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/AContactMessages.css" asp-append-version="true" />
+}
+
+<div class="contact-admin-page">
+    <div class="container">
+        <h1>Съобщения</h1>
+        <p class="contact-admin-subtitle">
+            Прегледай изпратените съобщения от потребителите и управлявай входящата комуникация.
+        </p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        <div class="contact-admin-card">
+            <table class="table table-striped table-bordered align-middle contact-admin-table">
+                <thead>
+                    <tr>
+                        <th>Име</th>
+                        <th>Имейл</th>
+                        <th>Изпратено на</th>
+                        <th style="width: 190px;">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.Email</td>
+                            <td>@item.SentAt.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                <div class="contact-admin-actions">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Детайли</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Изтрий</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

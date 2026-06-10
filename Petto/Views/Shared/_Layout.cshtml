@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Petto</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Petto.styles.css" asp-append-version="true" />
+
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <div class="site-wrapper">
+        <header>
+            <nav class="navbar navbar-expand-sm fixed-top petto-navbar">
+                <div class="container">
+                    <a class="navbar-brand petto-brand" asp-area="" asp-controller="Home" asp-action="Index">Petto</a>
+
+                    <button class="navbar-toggler petto-toggler" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#mainNavbar"
+                            aria-controls="mainNavbar"
+                            aria-expanded="false"
+                            aria-label="Превключване на навигацията">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="mainNavbar">
+                        <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                            <li class="nav-item">
+                                <a class="nav-link petto-nav-link" asp-area="" asp-controller="Home" asp-action="Index">Начало</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link petto-nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Поверителност</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link petto-nav-link" asp-area="Customer" asp-controller="Home" asp-action="AboutUs">За нас</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link petto-nav-link" asp-area="Customer" asp-controller="ContactMessages" asp-action="Index">Контакти</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link petto-nav-link" asp-area="Customer" asp-controller="Products" asp-action="Index">Продукти</a>
+                            </li>
+                        </ul>
+
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="site-main">
+            @RenderBody()
+        </main>
+
+        <footer class="petto-footer mt-auto">
+            <div class="container py-4">
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-6">
+                        <div class="petto-footer-brand">Petto</div>
+                        <div>Всичко за твоя любимец на едно място.</div>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <a class="petto-footer-link" asp-area="" asp-controller="Home" asp-action="Privacy">Поверителност</a>
+                    </div>
+                </div>
+
+                <hr class="petto-footer-line" />
+
+                <div class="text-center text-white-50">
+                    &copy; 2026 - Petto
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,109 @@
+﻿@model Petto.Models.Order
+@using Petto.Models
+
+@{
+    ViewData["Title"] = "Завършване на поръчка";
+    var cartItems = ViewBag.CartItems as List<CartItem>;
+    decimal total = ViewBag.Total != null ? (decimal)ViewBag.Total : 0;
+
+    string streetAddress = ViewBag.StreetAddress ?? "";
+    string city = ViewBag.City ?? "";
+    string state = ViewBag.State ?? "";
+    string postalCode = ViewBag.PostalCode ?? "";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/COrders.css" asp-append-version="true" />
+}
+
+<div class="orders-page">
+    <div class="container">
+        <h1>Завършване на поръчка</h1>
+
+        @if (cartItems != null && cartItems.Any())
+        {
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-7">
+                    <form asp-area="Customer" asp-controller="Orders" asp-action="Checkout" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="form-label">Име и фамилия</label>
+                            <input asp-for="FullName" class="form-control" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber" class="form-label">Телефон</label>
+                            <input asp-for="PhoneNumber" class="form-control" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Адрес</label>
+                            <input name="streetAddress" value="@streetAddress" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Град</label>
+                            <input name="city" value="@city" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Област</label>
+                            <input name="state" value="@state" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Пощенски код</label>
+                            <input name="postalCode" value="@postalCode" class="form-control" />
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <button type="submit" class="btn btn-success">Потвърди поръчката</button>
+                            <a asp-area="Customer" asp-controller="CartItems" asp-action="Index" class="btn btn-secondary">
+                                Назад към количката
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card shadow-sm">
+                        <div class="card-header">
+                            <h5 class="mb-0">Твоята поръчка</h5>
+                        </div>
+                        <div class="card-body">
+                            @foreach (var item in cartItems)
+                            {
+                                var rowTotal = (item.Product?.Price ?? 0) * item.Quantity;
+
+                                <div class="d-flex justify-content-between mb-2">
+                                    <div>
+                                        <strong>@item.Product?.Name</strong><br />
+                                        <small>Количество: @item.Quantity</small>
+                                    </div>
+                                    <div>@rowTotal.ToString("0.00") лв.</div>
+                                </div>
+                                <hr />
+                            }
+
+                            <h5 class="text-end">Общо: @total.ToString("0.00") лв.</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">Количката е празна.</div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

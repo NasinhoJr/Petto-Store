@@ -1,0 +1,117 @@
+﻿@{
+    ViewData["Title"] = "За нас";
+}
+
+<div class="container py-5">
+    <section class="mb-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="badge bg-primary mb-3 px-3 py-2 fs-6">Petto</span>
+                <h1 class="display-4 fw-bold mb-3">Грижа, любов и всичко необходимо за вашия любимец</h1>
+                <p class="lead text-muted mb-4">
+                    В Petto вярваме, че домашните любимци са част от семейството.
+                    Затова подбираме качествени продукти, които правят живота им по-здравословен,
+                    по-щастлив и по-удобен.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a asp-area="Customer" asp-controller="Products" asp-action="Index" class="btn btn-primary btn-lg px-4">
+                        Разгледай продуктите
+                    </a>
+                    <a asp-area="Customer" asp-controller="ContactMessages" asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">
+                        Свържи се с нас
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6 text-center">
+                <img src="https://ichef.bbci.co.uk/images/ic/480xn/p0hpxx2n.jpg"
+                     alt="Petto About"
+                     class="img-fluid rounded-4 shadow-lg" />
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Кои сме ние?</h2>
+            <p class="text-muted">
+                Онлайн магазин, създаден с мисията да предлага надеждни продукти за домашни любимци.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4 text-center">
+                        <div class="fs-1 mb-3">🐾</div>
+                        <h4 class="fw-semibold">Нашата мисия</h4>
+                        <p class="text-muted mb-0">
+                            Да направим пазаруването за домашни любимци лесно, удобно и приятно за всеки стопанин.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4 text-center">
+                        <div class="fs-1 mb-3">💚</div>
+                        <h4 class="fw-semibold">Нашите ценности</h4>
+                        <p class="text-muted mb-0">
+                            Качество, коректност, доверие и истинска грижа към животните и техните собственици.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4 text-center">
+                        <div class="fs-1 mb-3">🚚</div>
+                        <h4 class="fw-semibold">Какво предлагаме</h4>
+                        <p class="text-muted mb-0">
+                            Храни, аксесоари, играчки и продукти за грижа, подбрани с внимание към качеството.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="bg-light rounded-4 p-4 shadow-sm h-100">
+                    <h3 class="fw-bold mb-3">Защо да изберете Petto?</h3>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3">✔️ Качествени и подбрани продукти</li>
+                        <li class="mb-3">✔️ Удобно онлайн пазаруване</li>
+                        <li class="mb-3">✔️ Коректно обслужване</li>
+                        <li class="mb-3">✔️ Грижа към всеки любимец</li>
+                        <li class="mb-0">✔️ Добри цени и лесна поръчка</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="bg-primary text-white rounded-4 p-4 shadow-sm h-100">
+                    <h3 class="fw-bold mb-3">Нашето обещание</h3>
+                    <p class="mb-0 fs-5">
+                        Работим така, че всеки клиент да получи качество, удобство и сигурност,
+                        а всеки домашен любимец — най-добрата грижа.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="text-center py-4">
+        <h2 class="fw-bold mb-3">Petto – защото любимците заслужават най-доброто</h2>
+        <p class="text-muted mb-4">
+            Благодарим ви, че сте част от нашето семейство.
+        </p>
+        <a asp-area="Customer" asp-controller="Products" asp-action="Index" class="btn btn-dark btn-lg px-4">
+            Към продуктите
+        </a>
+    </section>
+</div>

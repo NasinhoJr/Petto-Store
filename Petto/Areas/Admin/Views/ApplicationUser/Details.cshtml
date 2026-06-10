@@ -1,0 +1,100 @@
+﻿@model Petto.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Детайли за потребител";
+    var roles = ViewData["Roles"] as IList<string>;
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/AApplicationUser.css" asp-append-version="true" />
+}
+
+<div class="admin-users-page">
+    <div class="container">
+        <h2>Детайли за потребител</h2>
+        <p class="admin-users-subtitle">
+            Прегледай пълната информация за избрания потребител и неговите роли.
+        </p>
+
+        <div class="row">
+            <div class="col-lg-9">
+                <div class="admin-users-details-card">
+                    <div class="admin-users-section-title">Потребител</div>
+
+                    <div class="admin-users-info-grid">
+                        <div class="admin-users-info-item">
+                            <span class="admin-users-info-label">Потребителско име</span>
+                            <p class="admin-users-info-value">@Model.UserName</p>
+                        </div>
+
+                        <div class="admin-users-info-item">
+                            <span class="admin-users-info-label">Име</span>
+                            <p class="admin-users-info-value">@Model.Name</p>
+                        </div>
+
+                        <div class="admin-users-info-item">
+                            <span class="admin-users-info-label">Имейл</span>
+                            <p class="admin-users-info-value">@Model.Email</p>
+                        </div>
+
+                        <div class="admin-users-info-item">
+                            <span class="admin-users-info-label">Телефон</span>
+                            <p class="admin-users-info-value">@Model.PhoneNumber</p>
+                        </div>
+
+                        <div class="admin-users-info-item">
+                            <span class="admin-users-info-label">Адрес</span>
+                            <p class="admin-users-info-value">@Model.StreetAddress</p>
+                        </div>
+
+                        <div class="admin-users-info-item">
+                            <span class="admin-users-info-label">Град</span>
+                            <p class="admin-users-info-value">@Model.City</p>
+                        </div>
+
+                        <div class="admin-users-info-item">
+                            <span class="admin-users-info-label">Област</span>
+                            <p class="admin-users-info-value">@Model.State</p>
+                        </div>
+
+                        <div class="admin-users-info-item">
+                            <span class="admin-users-info-label">Пощенски код</span>
+                            <p class="admin-users-info-value">@Model.PostalCode</p>
+                        </div>
+
+                        <div class="admin-users-info-item">
+                            <span class="admin-users-info-label">Роли</span>
+                            <p class="admin-users-info-value">
+                                @if (roles != null && roles.Any())
+                                {
+                                    foreach (var r in roles)
+                                    {
+                                        <span class="badge bg-primary me-1">@r</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Няма роля</span>
+                                }
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex flex-wrap gap-2">
+                        <a asp-action="Edit"
+                           asp-route-id="@Model.Id"
+                           class="btn btn-warning">
+                            Редакция
+                        </a>
+
+                        <a asp-action="Index"
+                           class="btn btn-secondary">
+                            Назад
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

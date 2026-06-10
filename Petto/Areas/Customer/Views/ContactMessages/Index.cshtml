@@ -1,0 +1,115 @@
+﻿@model Petto.Models.ContactMessage
+
+@{
+    ViewData["Title"] = "Контакти";
+}
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/CContactMessages.css" asp-append-version="true" />
+}
+<div class="contact-page">
+    <div class="container py-5">
+        <div class="contact-hero text-center mb-5">
+            <span class="contact-badge">💬 Свържи се с нас</span>
+            <h1 class="contact-title mt-3">Контакти</h1>
+            <p class="contact-subtitle mx-auto mt-3">
+                Имаш въпрос, нужда от съдействие или искаш да се свържеш с екипа на Petto?
+                Пиши ни и ще ти отговорим възможно най-скоро.
+            </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-7">
+                <div class="contact-card">
+                    <h2>Изпрати съобщение</h2>
+                    <p class="mb-4">Попълни формата и ние ще се свържем с теб.</p>
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Success"]
+                        </div>
+                    }
+
+                    <form asp-area="Customer"
+                          asp-controller="ContactMessages"
+                          asp-action="Send"
+                          method="post"
+                          class="contact-form">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">Име</label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">Имейл</label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Message" class="form-label">Съобщение</label>
+                            <textarea asp-for="Message" class="form-control" rows="6"></textarea>
+                            <span asp-validation-for="Message" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn contact-submit-btn">
+                            Изпрати
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="contact-info-card">
+                    <h3>Информация за връзка</h3>
+                    <p>Можеш да се свържеш с нас и чрез следните канали:</p>
+
+                    <div class="contact-info-list">
+                        <div class="contact-info-item">
+                            <span class="contact-info-icon">📍</span>
+                            <div>
+                                <strong>Адрес</strong>
+                                <span>София, България</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <span class="contact-info-icon">📞</span>
+                            <div>
+                                <strong>Телефон</strong>
+                                <a href="tel:+359000000000">+359 000 000 000</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <span class="contact-info-icon">✉️</span>
+                            <div>
+                                <strong>Имейл</strong>
+                                <a href="mailto:info@petto.bg">info@petto.bg</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <span class="contact-info-icon">🕒</span>
+                            <div>
+                                <strong>Работно време</strong>
+                                <span>Понеделник - Петък, 09:00 - 18:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

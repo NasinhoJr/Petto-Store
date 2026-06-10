@@ -1,0 +1,83 @@
+﻿@model IEnumerable<Petto.Models.Order>
+
+@{
+    ViewData["Title"] = "Моите поръчки";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/COrders.css" asp-append-version="true" />
+}
+
+<div class="orders-page">
+    <div class="container">
+        <h1>Моите поръчки</h1>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">
+                Нямате направени поръчки.
+            </div>
+        }
+        else
+        {
+            <table class="table table-bordered table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Номер</th>
+                        <th>Дата на поръчка</th>
+                        <th>Дата на доставка</th>
+                        <th>Получател</th>
+                        <th>Телефон</th>
+                        <th>Адрес</th>
+                        <th>Обща сума</th>
+                        <th>Статус</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>#@item.Id</td>
+                            <td>@item.OrderDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@item.DeliveryDate.ToString("dd.MM.yyyy")</td>
+                            <td>@item.FullName</td>
+                            <td>@item.PhoneNumber</td>
+                            <td>@item.Address</td>
+                            <td>@item.TotalAmount.ToString("0.00") лв.</td>
+                            <td>
+                                @if (item.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">Обработва се</span>
+                                }
+                                else if (item.Status == "Completed")
+                                {
+                                    <span class="badge bg-success">Завършена</span>
+                                }
+                                else if (item.Status == "Cancelled")
+                                {
+                                    <span class="badge bg-danger">Отказана</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@item.Status</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Детайли</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

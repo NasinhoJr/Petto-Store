@@ -1,0 +1,78 @@
+﻿@model IEnumerable<Petto.Models.Order>
+
+@{
+    ViewData["Title"] = "Поръчки";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/AOrders.css" asp-append-version="true" />
+}
+
+<div class="admin-orders-page">
+    <div class="container">
+        <h1>Поръчки</h1>
+        <p class="admin-orders-subtitle">
+            Управлявай всички поръчки, данните на получателите и текущия им статус.
+        </p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        <div class="admin-orders-card">
+            <table class="table table-striped table-bordered align-middle admin-orders-table">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Потребител</th>
+                        <th>Дата на поръчка</th>
+                        <th>Дата на доставка</th>
+                        <th>Име</th>
+                        <th>Телефон</th>
+                        <th>Адрес</th>
+                        <th>Сума</th>
+                        <th>Статус</th>
+                        <th style="width: 250px;">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var statusClass = item.Status == "Pending"
+                        ? "pending"
+                        : item.Status == "Completed"
+                        ? "completed"
+                        : item.Status == "Cancelled"
+                        ? "cancelled"
+                        : "other";
+
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@(item.User?.UserName ?? item.UserId)</td>
+                            <td>@item.OrderDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@item.DeliveryDate.ToString("dd.MM.yyyy")</td>
+                            <td>@item.FullName</td>
+                            <td>@item.PhoneNumber</td>
+                            <td>@item.Address</td>
+                            <td>@item.TotalAmount.ToString("0.00") лв.</td>
+                            <td>
+                                <span class="order-status-badge @statusClass">@item.Status</span>
+                            </td>
+                            <td>
+                                <div class="admin-orders-actions">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Редакция</a>
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Детайли</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Изтрий</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

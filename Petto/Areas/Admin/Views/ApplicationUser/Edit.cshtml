@@ -1,0 +1,85 @@
+﻿@model Petto.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Редакция";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/AApplicationUser.css" asp-append-version="true" />
+}
+
+<div class="admin-users-page">
+    <div class="container">
+        <h2>Редакция</h2>
+        <p class="admin-users-subtitle">
+            Промени данните на съществуващ потребител.
+        </p>
+
+        <div class="row">
+            <div class="col-lg-8 col-xl-7">
+                <div class="admin-users-form-card">
+                    <div class="admin-users-section-title">Редактиране</div>
+
+                    <form method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Име</label>
+                                <input asp-for="Name" class="form-control" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Имейл</label>
+                                <input asp-for="Email" class="form-control" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Потребителско име</label>
+                                <input asp-for="UserName" class="form-control" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Телефон</label>
+                                <input asp-for="PhoneNumber" class="form-control" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Адрес</label>
+                                <input asp-for="StreetAddress" class="form-control" />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Град</label>
+                                <input asp-for="City" class="form-control" />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Област</label>
+                                <input asp-for="State" class="form-control" />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Пощенски код</label>
+                                <input asp-for="PostalCode" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex flex-wrap gap-2">
+                            <button class="btn btn-primary">Запази</button>
+                            <a class="btn btn-secondary" asp-action="Index">Назад</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

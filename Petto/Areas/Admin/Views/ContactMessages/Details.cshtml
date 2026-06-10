@@ -1,0 +1,54 @@
+﻿@model Petto.Models.ContactMessage
+
+@{
+    ViewData["Title"] = "Детайли за съобщение";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/AContactMessages.css" asp-append-version="true" />
+}
+
+<div class="contact-admin-page">
+    <div class="container">
+        <h1>Детайли за съобщение</h1>
+        <p class="contact-admin-subtitle">
+            Прегледай пълната информация за полученото съобщение.
+        </p>
+
+        <div class="row">
+            <div class="col-lg-9">
+                <div class="contact-admin-details-card">
+                    <div class="contact-admin-section-title">Съобщение</div>
+
+                    <div class="contact-admin-info-grid">
+                        <div class="contact-admin-info-item">
+                            <span class="contact-admin-info-label">Име</span>
+                            <p class="contact-admin-info-value">@Model.Name</p>
+                        </div>
+
+                        <div class="contact-admin-info-item">
+                            <span class="contact-admin-info-label">Имейл</span>
+                            <p class="contact-admin-info-value">@Model.Email</p>
+                        </div>
+
+                        <div class="contact-admin-info-item contact-admin-message-box">
+                            <span class="contact-admin-info-label">Съобщение</span>
+                            <p class="contact-admin-info-value">@Model.Message</p>
+                        </div>
+
+                        <div class="contact-admin-info-item">
+                            <span class="contact-admin-info-label">Изпратено на</span>
+                            <p class="contact-admin-info-value">@Model.SentAt.ToString("dd.MM.yyyy HH:mm")</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a asp-action="Index" class="btn btn-secondary">Назад</a>
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Изтрий</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

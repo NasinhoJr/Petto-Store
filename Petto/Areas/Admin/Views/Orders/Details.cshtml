@@ -1,0 +1,91 @@
+﻿@model Petto.Models.Order
+
+@{
+    ViewData["Title"] = "Детайли за поръчка";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/AOrders.css" asp-append-version="true" />
+}
+
+<div class="admin-orders-page">
+    <div class="container">
+        <h1>Детайли за поръчка</h1>
+        <p class="admin-orders-subtitle">
+            Прегледай цялата информация за конкретната поръчка.
+        </p>
+
+        <div class="row">
+            <div class="col-lg-9">
+                <div class="admin-orders-details-card">
+                    <div class="admin-orders-section-title">Поръчка</div>
+
+                    @{
+                        var statusClass = Model.Status == "Pending"
+                        ? "pending"
+                        : Model.Status == "Completed"
+                        ? "completed"
+                        : Model.Status == "Cancelled"
+                        ? "cancelled"
+                        : "other";
+                    }
+
+                    <div class="admin-orders-info-grid">
+                        <div class="admin-orders-info-item">
+                            <span class="admin-orders-info-label">№</span>
+                            <p class="admin-orders-info-value">@Model.Id</p>
+                        </div>
+
+                        <div class="admin-orders-info-item">
+                            <span class="admin-orders-info-label">Потребител</span>
+                            <p class="admin-orders-info-value">@(Model.User?.UserName ?? Model.UserId)</p>
+                        </div>
+
+                        <div class="admin-orders-info-item">
+                            <span class="admin-orders-info-label">Дата на поръчка</span>
+                            <p class="admin-orders-info-value">@Model.OrderDate.ToString("dd.MM.yyyy HH:mm")</p>
+                        </div>
+
+                        <div class="admin-orders-info-item">
+                            <span class="admin-orders-info-label">Дата на доставка</span>
+                            <p class="admin-orders-info-value">@Model.DeliveryDate.ToString("dd.MM.yyyy")</p>
+                        </div>
+
+                        <div class="admin-orders-info-item">
+                            <span class="admin-orders-info-label">Име</span>
+                            <p class="admin-orders-info-value">@Model.FullName</p>
+                        </div>
+
+                        <div class="admin-orders-info-item">
+                            <span class="admin-orders-info-label">Телефон</span>
+                            <p class="admin-orders-info-value">@Model.PhoneNumber</p>
+                        </div>
+
+                        <div class="admin-orders-info-item">
+                            <span class="admin-orders-info-label">Адрес</span>
+                            <p class="admin-orders-info-value">@Model.Address</p>
+                        </div>
+
+                        <div class="admin-orders-info-item">
+                            <span class="admin-orders-info-label">Обща сума</span>
+                            <p class="admin-orders-info-value">@Model.TotalAmount.ToString("0.00") лв.</p>
+                        </div>
+
+                        <div class="admin-orders-info-item">
+                            <span class="admin-orders-info-label">Статус</span>
+                            <p class="admin-orders-info-value">
+                                <span class="order-status-badge @statusClass">@Model.Status</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Редакция</a>
+                        <a asp-action="Index" class="btn btn-secondary">Назад</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

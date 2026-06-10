@@ -1,0 +1,93 @@
+﻿@model Petto.Models.Product
+
+@{
+    ViewData["Title"] = "Изтриване на продукт";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/AProducts.css" asp-append-version="true" />
+}
+
+<div class="admin-products-page">
+    <div class="container">
+        <h1>Изтриване на продукт</h1>
+        <p class="admin-products-subtitle">
+            Провери информацията и потвърди, ако наистина искаш да изтриеш този продукт.
+        </p>
+
+        <div class="row">
+            <div class="col-lg-9">
+                <div class="admin-products-delete-card">
+                    <div class="admin-products-delete-warning">
+                        Сигурен ли си, че искаш да изтриеш този продукт?
+                    </div>
+
+                    <div class="admin-products-info-grid">
+                        <div class="admin-products-info-item">
+                            <span class="admin-products-info-label">Име</span>
+                            <p class="admin-products-info-value">@Model.Name</p>
+                        </div>
+
+                        <div class="admin-products-info-item">
+                            <span class="admin-products-info-label">Цена</span>
+                            <p class="admin-products-info-value">@Model.Price.ToString("0.00") лв.</p>
+                        </div>
+
+                        <div class="admin-products-info-item">
+                            <span class="admin-products-info-label">Количество</span>
+                            <p class="admin-products-info-value">@Model.StockQuantity</p>
+                        </div>
+
+                        <div class="admin-products-info-item">
+                            <span class="admin-products-info-label">Снимка</span>
+                            <p class="admin-products-info-value">
+                                @if (!string.IsNullOrWhiteSpace(Model.Picture))
+                                {
+                                    <img src="@Model.Picture" alt="@Model.Name" class="admin-product-preview" />
+                                }
+                                else
+                                {
+                                    <span class="admin-product-no-image">Няма снимка</span>
+                                }
+                            </p>
+                        </div>
+
+                        <div class="admin-products-info-item admin-products-description-box">
+                            <span class="admin-products-info-label">Описание</span>
+                            <p class="admin-products-info-value">@Model.Description</p>
+                        </div>
+
+                        <div class="admin-products-info-item">
+                            <span class="admin-products-info-label">Наличен</span>
+                            <p class="admin-products-info-value">
+                                @if (Model.IsAvailable)
+                                {
+                                    <span class="badge bg-success">Да</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Не</span>
+                                }
+                            </p>
+                        </div>
+
+                        <div class="admin-products-info-item">
+                            <span class="admin-products-info-label">Категория</span>
+                            <p class="admin-products-info-value">@(Model.Category?.Name ?? "Без категория")</p>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete" class="mt-4">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <input type="submit" value="Изтрий" class="btn btn-danger" />
+                            <a asp-action="Index" class="btn btn-secondary">Назад</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

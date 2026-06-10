@@ -1,0 +1,121 @@
+﻿@model Petto.Models.Product
+
+@{
+    ViewData["Title"] = "Детайли за продукта";
+}
+
+@section Styles
+{
+    <link rel="stylesheet" href="~/css/CProducts.css" asp-append-version="true" />
+}
+
+<div class="product-details-page">
+    <div class="container">
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-warning product-alert mb-4">
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success product-alert mb-4">
+                @TempData["Success"]
+            </div>
+        }
+
+        <div class="product-details-wrap">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-6">
+                    <div class="product-gallery-box">
+                        @if (!string.IsNullOrWhiteSpace(Model.Picture))
+                        {
+                            <img src="@Model.Picture"
+                                 alt="@Model.Name"
+                                 class="product-details-image" />
+                        }
+                        else
+                        {
+                            <div class="product-details-placeholder">
+                                <span>Няма снимка</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="product-details-info">
+                        <span class="product-details-badge">🐾 Petto Product</span>
+
+                        <h1 class="product-details-title">@Model.Name</h1>
+
+                        <p class="product-details-category">
+                            <strong>Категория:</strong> @(Model.Category?.Name ?? "Без категория")
+                        </p>
+
+                        <div class="product-details-price">@Model.Price.ToString("0.00") лв.</div>
+
+                        <div class="product-details-desc-box">
+                            <strong>Описание</strong>
+                            <p class="product-details-description">
+                                @(string.IsNullOrWhiteSpace(Model.Description)
+                                                                ? "Няма описание за този продукт."
+                                                                : Model.Description)
+                            </p>
+                        </div>
+
+                        <div class="product-info-grid">
+                            <div class="product-info-card">
+                                <span class="product-info-label">Количество в наличност</span>
+                                <p class="product-info-value">@Model.StockQuantity</p>
+                            </div>
+
+                            <div class="product-info-card">
+                                <span class="product-info-label">Статус</span>
+                                @if (Model.IsAvailable && Model.StockQuantity > 0)
+                                {
+                                    <span class="stock-badge in-stock">Наличен</span>
+                                }
+                                else
+                                {
+                                    <span class="stock-badge out-stock">Изчерпан</span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="product-actions">
+                            @if (Model.IsAvailable && Model.StockQuantity > 0)
+                            {
+                                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                                {
+                                    <form asp-area="Customer" asp-controller="CartItems" asp-action="AddToCart" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="productId" value="@Model.Id" />
+                                        <input type="hidden" name="quantity" value="1" />
+                                        <button type="submit" class="btn product-success-btn">Добави в количката</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <a asp-area="Identity"
+                                       asp-page="/Account/Login"
+                                       asp-route-returnUrl="@Url.Action("Details", "Products", new { area = "Customer", id = Model.Id })"
+                                       class="btn product-main-btn">
+                                        Влез, за да добавиш в количката
+                                    </a>
+                                }
+                            }
+                            else
+                            {
+                                <button class="btn product-disabled-btn" disabled>Няма наличност</button>
+                            }
+
+                            <a asp-action="Index" class="btn product-outline-btn">Назад към продуктите</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
